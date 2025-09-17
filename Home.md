@@ -24,10 +24,11 @@ It's not based on any standard or committee decision. It's based on what makes
 my brain happy when I open a file.
 
 > [!WARNING]
+>
 > This plugin might break your project. It moves CSS imports to the
 > bottom which could affect load order. It uses non-standard sorting that your
-> team might hate. It's definitely not for everyone. Actually, it's probably just
-> for me and the three other people who think like me.
+> team might hate. It's definitely not for everyone. Actually, it's probably
+> just for me and the three other people who think like me.
 
 You might hate it. That's cool! But if you've also been searching for that *just
 right* import order, maybe we share the same aesthetic.
@@ -160,30 +161,33 @@ Absolutely.
 
 ## Why This Specific Order Though?
 
-### CSS Goes Last – Fight Me
+### CSS Goes Last
 
-CSS at the top of a file is like wearing your shirt before your underwear. Sure,
-it works, but it feels wrong:
+CSS imports mixed throughout the file disrupt the logical flow:
 
-- JavaScript = the actual logic that runs
-- CSS = the pretty colors
-- Logic before beauty, always
+- JavaScript = core application logic
+- CSS = visual presentation layer
+- Logic should precede styling
 
-**Note**: This could totally break your styles if you depend on CSS load order.
-But my projects don't, so... 🤷
+Since CSS imports don't affect JavaScript execution, they can be grouped together
+at the bottom while preserving their relative order.
 
-### More Imports = More Important
+> [!NOTE]
+>
+> This could totally break your styles if you depend on CSS load order.
+> But most projects don't, so... 🤷
 
-When sorted by import count, it creates a satisfying visual triangle shape:
+### Triangle Shape
+
+When first sorted by import count, it creates a satisfying visual triangle shape:
 
 ```javascript
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { combineLatest, fromEvent, map, startWith } from 'rxjs';
-import { clsx, twMerge } from 'tailwind-merge';
-import { z } from 'zod';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { and, eq, exists, sql } from 'drizzle-orm';
+import { create, useStore } from 'zustand'
+import { type } from 'arktype';
+import dayjs from 'dayjs';
 ```
-
-This triangle pattern just *feels* right – more important imports get visual priority.
 
 ## Compatibility
 
